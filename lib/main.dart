@@ -94,7 +94,8 @@ class MyApp extends StatelessWidget {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           title: 'Flutter Final Project',
-          theme: appTheme,
+          // theme: appTheme,
+          theme: AppTheme.lightTheme,
           home: authStore.isLoggedIn
               ? const CategoriesScreen()
               : const HomeScreen(),

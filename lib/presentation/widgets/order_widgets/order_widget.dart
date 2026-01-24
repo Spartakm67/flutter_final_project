@@ -10,6 +10,7 @@ import 'package:flutter_final_project/presentation/widgets/order_widgets/alert_n
 import 'package:flutter_final_project/presentation/widgets/order_widgets/time_picker_field.dart';
 import 'package:flutter_final_project/presentation/widgets/order_widgets/point_picker_field.dart';
 import 'package:flutter_final_project/presentation/widgets/order_widgets/time_point_picker_field.dart';
+import 'package:flutter_final_project/presentation/screens/payment_screen.dart';
 import 'package:flutter_final_project/presentation/styles/text_styles.dart';
 
 class OrderWidget extends StatefulWidget {
@@ -130,11 +131,14 @@ class _OrderWidgetState extends State<OrderWidget> {
                             controller: nameController,
                             // autofocus: true,
                             decoration: InputDecoration(
-                              labelText:
-                                  nameController.text.isEmpty ? 'Введіть ім’я' : null,
+                              labelText: nameController.text.isEmpty
+                                  ? 'Введіть ім’я'
+                                  : null,
                               prefixIcon: const Icon(Icons.person),
                               contentPadding: const EdgeInsets.symmetric(
-                                  vertical: 12.0, horizontal: 16.0,),
+                                vertical: 12.0,
+                                horizontal: 16.0,
+                              ),
                             ),
                             onChanged: _onNameChanged,
                             validator: (value) {
@@ -153,7 +157,9 @@ class _OrderWidgetState extends State<OrderWidget> {
                                   : null,
                               prefixIcon: const Icon(Icons.phone_android),
                               contentPadding: const EdgeInsets.symmetric(
-                                  vertical: 12.0, horizontal: 16.0,),
+                                vertical: 12.0,
+                                horizontal: 16.0,
+                              ),
                               border: InputBorder.none,
                             ),
                             onChanged: (value) {
@@ -162,7 +168,8 @@ class _OrderWidgetState extends State<OrderWidget> {
                                 phoneController.selection =
                                     TextSelection.fromPosition(
                                   TextPosition(
-                                      offset: phoneController.text.length,),
+                                    offset: phoneController.text.length,
+                                  ),
                                 );
                               } else {
                                 _onPhoneChanged(value);
@@ -170,10 +177,10 @@ class _OrderWidgetState extends State<OrderWidget> {
                             },
                             keyboardType: TextInputType.phone,
                           ),
-
                           if (phoneErrorMessage != null)
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 16.0, vertical: 4.0,),
                               child: Text(
                                 phoneErrorMessage!,
                                 style: const TextStyle(
@@ -182,7 +189,6 @@ class _OrderWidgetState extends State<OrderWidget> {
                                 ),
                               ),
                             ),
-
                         ],
                       ),
                       const SizedBox(height: 8),
@@ -219,7 +225,8 @@ class _OrderWidgetState extends State<OrderWidget> {
                       const SizedBox(height: 8),
                       if (_isDelivery)
                         const Text(
-                            'Вкажіть адресу, під\'їзд, поверх, квартиру (офіс) та виберіть час:',),
+                          'Вкажіть адресу, під\'їзд, поверх, квартиру (офіс) та виберіть час:',
+                        ),
                       const SizedBox(height: 8),
                       CustomContainer(
                         backgroundColor: Colors.white,
@@ -237,7 +244,9 @@ class _OrderWidgetState extends State<OrderWidget> {
                                     : null,
                                 prefixIcon: const Icon(Icons.location_on),
                                 contentPadding: const EdgeInsets.symmetric(
-                                    vertical: 12.0, horizontal: 16.0,),
+                                  vertical: 12.0,
+                                  horizontal: 16.0,
+                                ),
                               ),
                               onChanged: _onAddressChanged,
                               validator: (value) {
@@ -261,9 +270,11 @@ class _OrderWidgetState extends State<OrderWidget> {
                         ],
                       ),
                       const SizedBox(height: 8),
-                      Text(_isCash
-                          ? 'Оплата готівкою'
-                          : 'Оплата карткою при отриманні',),
+                      Text(
+                        _isCash
+                            ? 'Оплата готівкою'
+                            : 'Оплата карткою при отриманні',
+                      ),
                       const SizedBox(height: 8),
                       Row(
                         children: [
@@ -287,6 +298,13 @@ class _OrderWidgetState extends State<OrderWidget> {
                             ),
                             onTap: () {
                               orderStore.updatePaymentMethod(false);
+                              // LiqPay added
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (_) => PaymentScreen(),),
+                              );
+
                             },
                             label: 'Карткою',
                             excludeLeftBorder: true,
@@ -320,3 +338,13 @@ class _OrderWidgetState extends State<OrderWidget> {
     }
   }
 }
+
+// ElevatedButton(
+//   onPressed: () {
+//    Navigator.push(
+//      context,
+//      MaterialPageRoute(builder: (_) => PaymentScreen()),
+//   );
+//  },
+//  child: const Text('Перейти до оплати'),
+// )
